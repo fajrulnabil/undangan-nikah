@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Wedding of Celya & Bambang</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-outer: #c5d1c8;
+      --bg-sage-soft: #e6ede8;
+      --bg-cream: #f4efe6;
+      --emerald: #264236;
+      --emerald-mid: #3a5c4d;
+      --maroon: #7a1c24;
+      --maroon-dark: #541016;
+      --gold: #b88b4a;
+      --gold-soft: #e7d5b8;
+      --text-dark: #222b26;
+      --text-muted: #526159;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* Wrapper Utama dengan Gradasi Sage & Champagne */
+    .mobile-wrapper {
+      max-width: 480px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #e5ede7 0%, #f5efe4 35%, #e7eee9 70%, #f3ece0 100%);
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 0 40px rgba(24, 38, 30, 0.18);
+      overflow: hidden;
+    }
+
+    /* ================= ANIMASI KEYFRAMES ================= */
+    @keyframes swayFloral {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(3deg) scale(1.03); }
+    }
+
+    @keyframes swayFloralReverse {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(-3deg) scale(1.03); }
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 6px 18px rgba(122, 28, 36, 0.3); }
+      50% { box-shadow: 0 8px 26px rgba(122, 28, 36, 0.55); }
+    }
+
+    @keyframes spinSlow {
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes fallPetal {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(110vh) translateX(35px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Kelopak Melayang */
+    .petal-layer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -30px;
+      border-radius: 150% 0 150% 0;
+      animation: fallPetal linear infinite;
+    }
+
+    /* Animasi Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= COVER DEPAN ================= */
+    #cover {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      background: radial-gradient(circle at 50% 25%, #f7f3eb 0%, #dce7df 65%, #c8d8cd 100%);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 54px 24px 28px;
+      overflow: hidden;
+      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+    }
+
+    #cover::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(184, 139, 74, 0.45);
+      border-radius: 24px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #cover.open {
+      transform: translate(-50%, -100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .corner-floral-tr {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 200px;
+      height: 200px;
+      pointer-events: none;
+      z-index: 2;
+      transform-origin: top right;
+      animation: swayFloral 5.5s ease-in-out infinite;
+    }
+
+    .corner-floral-bl {
+      position: absolute;
+      bottom: -6px;
+      left: -6px;
+      width: 190px;
+      height: 190px;
+      pointer-events: none;
+      z-index: 2;
+      transform-origin: bottom left;
+      animation: swayFloralReverse 6s ease-in-out infinite;
+    }
+
+    .cover-center {
+      position: relative;
+      z-index: 3;
+      margin-top: 8px;
+    }
+
+    .cover-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+      color: var(--emerald-mid);
+      margin-bottom: 4px;
+    }
+
+    .cover-names {
+      font-family: 'Alex Brush', cursive;
+      font-size: 56px;
+      line-height: 1.05;
+      color: var(--emerald);
+      font-weight: 400;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.7);
+      animation: floatGentle 4s ease-in-out infinite;
+    }
+
+    .cover-names span {
+      display: block;
+      font-size: 44px;
+      color: var(--maroon);
+      margin: 2px 0;
+    }
+
+    .save-date-box {
+      margin-top: 18px;
+      color: var(--emerald);
+    }
+
+    .save-date-top {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      letter-spacing: 3px;
+      font-weight: 600;
+    }
+
+    .save-date-top em {
+      font-family: 'Alex Brush', cursive;
+      font-size: 24px;
+      font-style: normal;
+      margin: 0 4px;
+      color: var(--maroon);
+    }
+
+    .save-date-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-dark);
+      margin-top: 2px;
+    }
+
+    .arch-mini {
+      width: 116px;
+      height: 105px;
+      margin: 14px auto 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-guest-box {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      background: linear-gradient(135deg, rgba(38, 66, 54, 0.92), rgba(58, 92, 77, 0.92));
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px 18px;
+      color: #fdfbf7;
+      box-shadow: 0 12px 28px rgba(26, 46, 37, 0.22);
+    }
+
+    .cover-guest-box p {
+      font-size: 11px;
+      color: var(--gold-soft);
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .guest-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .btn-open {
+      background: linear-gradient(135deg, var(--maroon), #9b2630);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 11px 26px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      animation: pulseGlow 2.4s infinite;
+      transition: transform 0.25s;
+    }
+
+    .btn-open:hover {
+      transform: scale(1.04);
+    }
+
+    /* ================= TOMBOL MUSIK ================= */
+    .music-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      color: var(--gold-soft);
+      border: 2px solid var(--gold-soft);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 16px;
+      cursor: pointer;
+      z-index: 900;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    .music-btn.spin {
+      animation: spinSlow 4.5s linear infinite;
+    }
+
+    /* ================= KONTEN UTAMA ================= */
+    section {
+      padding: 44px 22px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Hero Card Bernuansa Sage & Gold */
+    .hero-card {
+      margin: 22px 18px 0;
+      padding: 44px 22px 36px;
+      background: linear-gradient(160deg, #fcfaf5 0%, #e4ece6 100%);
+      border-radius: 24px;
+      border: 1.5px solid rgba(184, 139, 74, 0.5);
+      box-shadow: 0 12px 30px rgba(38, 66, 54, 0.1);
+      position: relative;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(122, 28, 36, 0.3);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      letter-spacing: 3px;
+      color: var(--maroon);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-family: 'Alex Brush', cursive;
+      font-size: 52px;
+      color: var(--emerald);
+      line-height: 1.1;
+      margin: 8px 0;
+      animation: floatGentle 4.5s ease-in-out infinite;
+    }
+
+    .hero-subdate {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 7px 20px;
+      background-color: var(--emerald);
+      color: var(--gold-soft);
+      border-radius: 50px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    /* Quote Box Warna Emerald Tua */
+    .quote-box {
+      margin: 22px 18px 0;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-mid));
+      color: #f8faf8;
+      padding: 30px 22px;
+      border-radius: 22px;
+      border: 1px solid var(--gold);
+      box-shadow: 0 10px 26px rgba(38, 66, 54, 0.2);
+      position: relative;
+      z-index: 10;
+    }
+
+    .quote-box p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    .quote-box span {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    .section-heading {
+      font-family: 'Alex Brush', cursive;
+      font-size: 46px;
+      color: var(--maroon);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .section-lead {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    /* Kartu Mempelai Berwarna Champagne & Sage Lembut */
+    .couple-card {
+      background: linear-gradient(180deg, #fdfbf7 0%, #edf2ee 100%);
+      border: 1px solid rgba(184, 139, 74, 0.45);
+      border-radius: 20px;
+      padding: 26px 18px;
+      box-shadow: 0 8px 22px rgba(38, 66, 54, 0.07);
+      transition: transform 0.35s ease;
+    }
+
+    .couple-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .floral-badge {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--maroon), #96242e);
+      border: 2px solid var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Alex Brush', cursive;
+      font-size: 34px;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(122, 28, 36, 0.25);
+    }
+
+    .couple-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+
+    .couple-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .connector-and {
+      font-family: 'Alex Brush', cursive;
+      font-size: 44px;
+      color: var(--maroon);
+      margin: 10px 0;
+      animation: floatGentle 3.5s ease-in-out infinite;
+    }
+
+    /* Countdown Bernuansa Maroon Elegan */
+    .countdown-card {
+      margin: 0 18px;
+      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+      color: #ffffff;
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 32px 18px;
+      box-shadow: 0 12px 28px rgba(122, 28, 36, 0.22);
+      position: relative;
+      z-index: 10;
+    }
+
+    .countdown-card .section-heading {
+      color: var(--gold-soft);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(231, 213, 184, 0.35);
+      border-radius: 14px;
+      padding: 13px 4px;
+    }
+
+    .time-box span {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      line-height: 1.1;
+    }
+
+    .time-box small {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #f3eae0;
+    }
+
+    /* Acara & Maps */
+    .event-card {
+      background: linear-gradient(180deg, #fcfaf5 0%, #e9f0eb 100%);
+      border: 1px solid rgba(61, 90, 75, 0.25);
+      border-top: 4px solid var(--maroon);
+      border-radius: 20px;
+      padding: 26px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(38, 66, 54, 0.07);
+      transition: transform 0.35s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .event-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--emerald);
+      margin-bottom: 12px;
+    }
+
+    .event-row {
+      font-size: 13px;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .event-row i {
+      color: var(--maroon);
+    }
+
+    .btn-maps {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 11px 24px;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-mid));
+      color: var(--gold-soft);
+      border: 1px solid var(--gold);
+      text-decoration: none;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-maps:hover {
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      color: #ffffff;
+      transform: scale(1.03);
+    }
+
+    footer {
+      background-color: var(--emerald);
+      color: #e4ece6;
+      padding: 34px 22px 44px;
+      text-align: center;
+      font-size: 12px;
+      border-top: 2px solid var(--gold);
+      position: relative;
+      z-index: 10;
+    }
+
+    footer .sign-names {
+      font-family: 'Alex Brush', cursive;
+      font-size: 38px;
+      color: var(--gold-soft);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AUDIO LATAR -->
+  <audio id="bgMusic" autoplay loop preload="auto">
+  <source src="Glenn Fredly - Kasih Putih.mp3" type="audio/mpeg">
+</audio>
+
+  <!-- TOMBOL MUSIK -->
+  <button class="music-btn" id="musicToggle" title="Putar / Jeda Musik">
+    <i class="fas fa-music"></i>
+  </button>
+
+  <!-- LAYER KELOPAK BUNGA MELAYANG -->
+  <div class="petal-layer" id="petalLayer"></div>
+
+  <div class="mobile-wrapper">
+
+    <!-- ================= COVER DEPAN ================= -->
+    <div id="cover">
+      <!-- Ornamen Bunga Pojok Kanan Atas (SVG) -->
+      <svg class="corner-floral-tr" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M195 10 C150 45, 120 85, 95 135" stroke="#486e55" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M170 5 C140 30, 115 50, 80 65" stroke="#486e55" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="145" cy="35" rx="18" ry="8" transform="rotate(-35 145 35)" fill="#588267"/>
+        <ellipse cx="115" cy="52" rx="16" ry="7" transform="rotate(-25 115 52)" fill="#436650"/>
+        <ellipse cx="122" cy="88" rx="18" ry="8" transform="rotate(42 122 88)" fill="#588267"/>
+        <ellipse cx="105" cy="118" rx="15" ry="7" transform="rotate(55 105 118)" fill="#436650"/>
+        <circle cx="172" cy="24" r="22" fill="#7c1d26"/>
+        <circle cx="172" cy="24" r="15" fill="#992833"/>
+        <path d="M164 22 C164 15, 178 15, 178 24 C178 31, 167 32, 166 25" stroke="#f2b8be" stroke-width="1.8" fill="none"/>
+        <circle cx="152" cy="64" r="18" fill="#6b161e"/>
+        <circle cx="152" cy="64" r="11" fill="#8f222c"/>
+        <path d="M146 63 C146 58, 157 58, 157 64" stroke="#f2b8be" stroke-width="1.5" fill="none"/>
+        <path d="M126 18 C120 6, 132 2, 134 15 C138 4, 148 9, 138 20 C148 20, 146 31, 134 24 C133 35, 122 33, 126 18 Z" fill="#fcfaf5" stroke="#b9c7be" stroke-width="1"/>
+        <circle cx="134" cy="20" r="2.5" fill="#d4a44c"/>
+      </svg>
+
+      <!-- Ornamen Bunga Pojok Kiri Bawah (SVG) -->
+      <svg class="corner-floral-bl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 190 C50 155, 80 120, 108 75" stroke="#486e55" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="52" cy="160" rx="18" ry="8" transform="rotate(-25 52 160)" fill="#588267"/>
+        <ellipse cx="82" cy="130" rx="16" ry="7" transform="rotate(-40 82 130)" fill="#436650"/>
+        <ellipse cx="75" cy="96" rx="15" ry="7" transform="rotate(35 75 96)" fill="#588267"/>
+        <circle cx="34" cy="166" r="22" fill="#7c1d26"/>
+        <circle cx="34" cy="166" r="15" fill="#992833"/>
+        <path d="M27 165 C27 158, 40 158, 40 166 C40 173, 30 174, 29 167" stroke="#f2b8be" stroke-width="1.8" fill="none"/>
+        <circle cx="66" cy="176" r="16" fill="#6b161e"/>
+        <circle cx="66" cy="176" r="10" fill="#8f222c"/>
+        <path d="M92 145 C86 133, 98 129, 100 142 C104 131, 114 136, 104 147 C114 147, 112 158, 100 151 C99 162, 88 160, 92 145 Z" fill="#fcfaf5" stroke="#b9c7be" stroke-width="1"/>
+        <circle cx="100" cy="147" r="2.5" fill="#d4a44c"/>
+      </svg>
+
+      <!-- Judul & Tanggal -->
+      <div class="cover-center">
+        <div class="cover-label">The Wedding Of</div>
+        <h1 class="cover-names">
+          Celya
+          <span>&</span>
+          Bambang
+        </h1>
+
+        <div class="save-date-box">
+          <div class="save-date-top">SAVE <em>the</em> DATE</div>
+          <div class="save-date-main">28 Desember 2026</div>
+        </div>
+
+        <!-- Gerbang Lengkung Klasik -->
+        <svg class="arch-mini" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M25 112 V55 A45 45 0 0 1 115 55 V112" stroke="#495c52" stroke-width="3.5"/>
+          <path d="M33 112 V56 A37 37 0 0 1 107 56 V112" stroke="#7d9186" stroke-width="1.5"/>
+          <line x1="16" y1="112" x2="124" y2="112" stroke="#495c52" stroke-width="3"/>
+          <circle cx="32" cy="104" r="9" fill="#7c1d26"/>
+          <circle cx="46" cy="107" r="7" fill="#992833"/>
+          <circle cx="108" cy="104" r="9" fill="#7c1d26"/>
+          <circle cx="94" cy="107" r="7" fill="#992833"/>
+          <ellipse cx="24" cy="96" rx="9" ry="4.5" transform="rotate(-35 24 96)" fill="#4f775d"/>
+          <ellipse cx="116" cy="96" rx="9" ry="4.5" transform="rotate(35 116 96)" fill="#4f775d"/>
+        </svg>
+      </div>
+
+      <!-- Nama Tamu & Tombol Buka -->
+      <div class="cover-guest-box">
+        <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        <div class="guest-name" id="guestName">Tamu Undangan</div>
+        <button class="btn-open" id="openBtn">
+          <i class="fas fa-envelope-open"></i> Buka Undangan
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= KONTEN UTAMA ================= -->
+    <div style="padding-top: 1px;">
+      <div class="hero-card reveal">
+        <div class="hero-kicker">The Wedding Of</div>
+        <h2 class="hero-title">Celya & Bambang</h2>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+          Dengan penuh rasa syukur, kami mengundang Anda untuk hadir di hari bahagia kami
+        </p>
+        <div class="hero-subdate">Senin, 28 Desember 2026</div>
+      </div>
+    </div>
+
+    <div class="quote-box reveal">
+      <p>“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya...”</p>
+      <span>— QS. Ar-Rum : 21 —</span>
+    </div>
+
+    <!-- PROFIL MEMPELAI -->
+    <section class="reveal">
+      <h2 class="section-heading">Mempelai</h2>
+      <p class="section-lead">Assalamu’alaikum Warahmatullahi Wabarakatuh.<br>Dengan memohon rahmat dan ridho Allah SWT, kami menyelenggarakan pernikahan putra-putri kami:</p>
+
+      <div class="couple-card reveal">
+        <div class="floral-badge">C</div>
+        <h3>Celya</h3>
+        <p>Putri dari pasangan<br><strong>Bapak Eko Prasetyo Maheruwanto, SP. MMA</strong> & <strong>Ibu Nur Maliah Sa'anin, SP</strong></p>
+      </div>
+
+      <div class="connector-and">&</div>
+
+      <div class="couple-card reveal">
+        <div class="floral-badge">B</div>
+        <h3>Bambang</h3>
+        <p>Putra dari pasangan<br><strong>(Alm) Bapak Jayeng Sugih Arto, Spd.</strong> & <strong>Ibu Dra. Komsilah</strong></p>
+      </div>
+    </section>
+
+    <!-- HITUNG MUNDUR -->
+    <div class="countdown-card reveal">
+      <h2 class="section-heading" style="font-size: 40px;">Menuju Hari Bahagia</h2>
+      <p style="font-size: 12px; color: var(--gold-soft); letter-spacing: 1px;">28 DESEMBER 2026</p>
+
+      <div class="countdown-grid">
+        <div class="time-box">
+          <span id="days">00</span>
+          <small>Hari</small>
+        </div>
+        <div class="time-box">
+          <span id="hours">00</span>
+          <small>Jam</small>
+        </div>
+        <div class="time-box">
+          <span id="minutes">00</span>
+          <small>Menit</small>
+        </div>
+        <div class="time-box">
+          <span id="seconds">00</span>
+          <small>Detik</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- RANGKAIAN ACARA & GOOGLE MAPS -->
+    <section class="reveal">
+      <h2 class="section-heading">Waktu & Lokasi</h2>
+      <p class="section-lead">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
+
+      <div class="event-card reveal">
+        <h4>Akad Nikah</h4>
+        <div class="event-row"><i class="far fa-calendar-alt"></i> Senin, 28 Desember 2026</div>
+        <div class="event-row"><i class="far fa-clock"></i> Pukul 08.00 WIB – Selesai</div>
+        <div class="event-row"><i class="fas fa-map-marker-alt"></i> Lokasi Acara Balai Kelurahan Sumbergedong Trenggalek</div>
+        <a href="https://maps.app.goo.gl/N7Ld3rqJM76fRM7u9" target="_blank" class="btn-maps">
+          <i class="fas fa-location-arrow"></i> Buka Google Maps
+        </a>
+      </div>
+
+      <div class="event-card reveal">
+        <h4>Resepsi Pernikahan</h4>
+        <div class="event-row"><i class="far fa-calendar-alt"></i> Senin, 28 Desember 2026</div>
+        <div class="event-row"><i class="far fa-clock"></i> Pukul 13.00 WIB – Selesai</div>
+        <div class="event-row"><i class="fas fa-map-marker-alt"></i> Lokasi Resepsi Balai Kelurahan Sumbergedong Trenggalek</div>
+        <a href="https://maps.app.goo.gl/N7Ld3rqJM76fRM7u9" target="_blank" class="btn-maps">
+          <i class="fas fa-location-arrow"></i> Buka Google Maps
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Mohon maaf apabila terdapat kesalahan dalam penulisan nama, gelar, dan alamat.</p>
+      <div class="sign-names">Celya & Bambang</div>
+    </footer>
+
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // 1. Nama Tamu Otomatis dari URL (?to=Nama+Tamu)
+    const urlParams = new URLSearchParams(window.location.search);
+    const guest = urlParams.get('to');
+    if (guest) {
+      document.getElementById('guestName').textContent = guest;
+    }
+
+    // 2. Generator Kelopak Bunga Jatuh (CSS Shape Murni)
+    const petalLayer = document.getElementById('petalLayer');
+    const petalColors = ['rgba(122, 28, 36, 0.25)', 'rgba(184, 139, 74, 0.3)', 'rgba(61, 90, 75, 0.25)'];
+
+    for (let i = 0; i < 14; i++) {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      const size = Math.random() * 8 + 7;
+      petal.style.width = size + 'px';
+      petal.style.height = (size * 1.3) + 'px';
+      petal.style.left = Math.random() * 100 + '%';
+      petal.style.backgroundColor = petalColors[i % petalColors.length];
+      petal.style.animationDuration = (Math.random() * 6 + 7) + 's';
+      petal.style.animationDelay = (Math.random() * 5) + 's';
+      petalLayer.appendChild(petal);
+    }
+
+    // 3. Animasi Buka Undangan & Musik
+    const cover = document.getElementById('cover');
+    const openBtn = document.getElementById('openBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    let isPlaying = false;
+
+    function startMusic() {
+      if (!isPlaying) {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicToggle.classList.add('spin');
+        }).catch(() => {});
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      startMusic();
+    });
+
+    document.addEventListener('pointerdown', () => {
+      startMusic();
+    }, { once: true });
+
+    openBtn.addEventListener('click', () => {
+      cover.classList.add('open');
+      document.body.style.overflow = 'auto';
+      startMusic();
+    });
+
+    musicToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isPlaying) {
+        bgMusic.pause();
+        musicToggle.classList.remove('spin');
+        isPlaying = false;
+      } else {
+        bgMusic.play().then(() => {
+          musicToggle.classList.add('spin');
+          isPlaying = true;
+        }).catch(() => {});
+      }
+    });
+
+    // 4. Animasi Muncul Saat Scroll (Intersection Observer)
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // 5. Hitung Mundur ke 28 Desember 2026
+    const targetDate = new Date("December 28, 2026 08:00:00").getTime();
+
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff < 0) {
+        clearInterval(timer);
+        document.querySelector('.countdown-grid').innerHTML =
+          "<p style='grid-column: span 4; font-weight: 600; color: #e7d5b8;'>Acara Sedang Berlangsung / Telah Selesai</p>";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+      document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+      document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+      document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+    }, 1000);
+  </script>
+</body>
+</html>
