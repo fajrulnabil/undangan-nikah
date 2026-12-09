@@ -59,12 +59,12 @@
     /* ================= ANIMASI KEYFRAMES ================= */
     @keyframes swayFloral {
       0%, 100% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(3deg) scale(1.03); }
+      50% { transform: rotate(3.2deg) scale(1.04); }
     }
 
     @keyframes swayFloralReverse {
       0%, 100% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(-3deg) scale(1.03); }
+      50% { transform: rotate(-3.2deg) scale(1.04); }
     }
 
     @keyframes floatGentle {
@@ -87,10 +87,10 @@
         opacity: 0;
       }
       15% {
-        opacity: 0.75;
+        opacity: 0.8;
       }
       85% {
-        opacity: 0.65;
+        opacity: 0.7;
       }
       100% {
         transform: translateY(110vh) translateX(35px) rotate(360deg);
@@ -129,6 +129,15 @@
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* ================= HIASAN BUNGA MERAH BESAR ================= */
+    .floral-divider {
+      width: 240px;
+      height: 76px;
+      margin: 10px auto 18px;
+      display: block;
+      animation: floatGentle 4.2s ease-in-out infinite;
     }
 
     /* ================= COVER DEPAN ================= */
@@ -170,10 +179,10 @@
 
     .corner-floral-tr {
       position: absolute;
-      top: -6px;
-      right: -6px;
-      width: 200px;
-      height: 200px;
+      top: -12px;
+      right: -12px;
+      width: 255px;
+      height: 255px;
       pointer-events: none;
       z-index: 2;
       transform-origin: top right;
@@ -182,10 +191,10 @@
 
     .corner-floral-bl {
       position: absolute;
-      bottom: -6px;
-      left: -6px;
-      width: 190px;
-      height: 190px;
+      bottom: -12px;
+      left: -12px;
+      width: 245px;
+      height: 245px;
       pointer-events: none;
       z-index: 2;
       transform-origin: bottom left;
@@ -253,9 +262,9 @@
     }
 
     .arch-mini {
-      width: 116px;
-      height: 105px;
-      margin: 14px auto 0;
+      width: 124px;
+      height: 112px;
+      margin: 12px auto 0;
       position: relative;
       z-index: 2;
     }
@@ -335,7 +344,7 @@
 
     /* ================= KONTEN UTAMA ================= */
     section {
-      padding: 44px 22px;
+      padding: 40px 22px;
       text-align: center;
       position: relative;
       z-index: 10;
@@ -435,7 +444,7 @@
       font-size: 13px;
       color: var(--text-muted);
       line-height: 1.65;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     /* Kartu Mempelai Berwarna Champagne & Sage Lembut */
@@ -598,6 +607,187 @@
       transform: scale(1.03);
     }
 
+    /* ================= KONFIRMASI KEHADIRAN (RSVP) ================= */
+    .rsvp-card {
+      background: linear-gradient(180deg, #fcfaf5 0%, #e8efe9 100%);
+      border: 1.5px solid rgba(184, 139, 74, 0.5);
+      border-top: 4px solid var(--maroon);
+      border-radius: 22px;
+      padding: 26px 18px;
+      box-shadow: 0 10px 26px rgba(38, 66, 54, 0.08);
+      text-align: left;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(58, 92, 77, 0.35);
+      background-color: #ffffff;
+      color: var(--text-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .form-control:focus {
+      border-color: var(--maroon);
+      box-shadow: 0 0 0 3px rgba(122, 28, 36, 0.12);
+    }
+
+    textarea.form-control {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .attendance-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .attendance-option input[type="radio"] {
+      display: none;
+    }
+
+    .attendance-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(58, 92, 77, 0.35);
+      background-color: #ffffff;
+      color: var(--text-dark);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-align: center;
+    }
+
+    .attendance-option input[type="radio"]:checked + .attendance-pill {
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      color: #ffffff;
+      border-color: var(--maroon-dark);
+      box-shadow: 0 4px 12px rgba(122, 28, 36, 0.25);
+    }
+
+    .btn-submit-rsvp {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px 20px;
+      border: 1px solid var(--gold-soft);
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-mid));
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+
+    .btn-submit-rsvp:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+    }
+
+    .btn-submit-rsvp:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .rsvp-status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .rsvp-status.success {
+      display: block;
+      background-color: rgba(38, 66, 54, 0.12);
+      color: var(--emerald);
+      border: 1px solid rgba(38, 66, 54, 0.35);
+    }
+
+    .rsvp-status.error {
+      display: block;
+      background-color: rgba(122, 28, 36, 0.12);
+      color: var(--maroon-dark);
+      border: 1px solid rgba(122, 28, 36, 0.35);
+    }
+
+    .wish-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .wish-item {
+      background-color: #ffffff;
+      border: 1px solid rgba(184, 139, 74, 0.3);
+      border-left: 3.5px solid var(--maroon);
+      border-radius: 12px;
+      padding: 11px 13px;
+      text-align: left;
+    }
+
+    .wish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .wish-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .wish-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 50px;
+      background-color: rgba(122, 28, 36, 0.1);
+      color: var(--maroon);
+      white-space: nowrap;
+    }
+
+    .wish-message {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
     footer {
       background-color: var(--emerald);
       color: #e4ece6;
@@ -621,8 +811,8 @@
 
   <!-- AUDIO LATAR -->
   <audio id="bgMusic" autoplay loop preload="auto">
-  <source src="Glenn Fredly - Kasih Putih.mp3" type="audio/mpeg">
-</audio>
+    <source src="Glenn Fredly - Kasih Putih.mp3" type="audio/mpeg">
+  </audio>
 
   <!-- TOMBOL MUSIK -->
   <button class="music-btn" id="musicToggle" title="Putar / Jeda Musik">
@@ -636,37 +826,59 @@
 
     <!-- ================= COVER DEPAN ================= -->
     <div id="cover">
-      <!-- Ornamen Bunga Pojok Kanan Atas (SVG) -->
-      <svg class="corner-floral-tr" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M195 10 C150 45, 120 85, 95 135" stroke="#486e55" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M170 5 C140 30, 115 50, 80 65" stroke="#486e55" stroke-width="2" stroke-linecap="round"/>
-        <ellipse cx="145" cy="35" rx="18" ry="8" transform="rotate(-35 145 35)" fill="#588267"/>
-        <ellipse cx="115" cy="52" rx="16" ry="7" transform="rotate(-25 115 52)" fill="#436650"/>
-        <ellipse cx="122" cy="88" rx="18" ry="8" transform="rotate(42 122 88)" fill="#588267"/>
-        <ellipse cx="105" cy="118" rx="15" ry="7" transform="rotate(55 105 118)" fill="#436650"/>
-        <circle cx="172" cy="24" r="22" fill="#7c1d26"/>
-        <circle cx="172" cy="24" r="15" fill="#992833"/>
-        <path d="M164 22 C164 15, 178 15, 178 24 C178 31, 167 32, 166 25" stroke="#f2b8be" stroke-width="1.8" fill="none"/>
-        <circle cx="152" cy="64" r="18" fill="#6b161e"/>
-        <circle cx="152" cy="64" r="11" fill="#8f222c"/>
-        <path d="M146 63 C146 58, 157 58, 157 64" stroke="#f2b8be" stroke-width="1.5" fill="none"/>
-        <path d="M126 18 C120 6, 132 2, 134 15 C138 4, 148 9, 138 20 C148 20, 146 31, 134 24 C133 35, 122 33, 126 18 Z" fill="#fcfaf5" stroke="#b9c7be" stroke-width="1"/>
-        <circle cx="134" cy="20" r="2.5" fill="#d4a44c"/>
+      <!-- Ornamen Bunga Merah Besar Pojok Kanan Atas (SVG) -->
+      <svg class="corner-floral-tr" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M234 10 C180 55, 142 105, 108 168" stroke="#486e55" stroke-width="3" stroke-linecap="round"/>
+        <path d="M206 6 C168 38, 135 64, 88 86" stroke="#486e55" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M225 65 C185 88, 155 122, 132 162" stroke="#436650" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="176" cy="40" rx="22" ry="10" transform="rotate(-35 176 40)" fill="#588267"/>
+        <ellipse cx="136" cy="64" rx="20" ry="9" transform="rotate(-25 136 64)" fill="#436650"/>
+        <ellipse cx="146" cy="108" rx="22" ry="10" transform="rotate(42 146 108)" fill="#588267"/>
+        <ellipse cx="122" cy="146" rx="19" ry="8.5" transform="rotate(55 122 146)" fill="#436650"/>
+        <ellipse cx="182" cy="112" rx="18" ry="8" transform="rotate(28 182 112)" fill="#4f775d"/>
+        <!-- Bunga merah besar utama -->
+        <circle cx="204" cy="30" r="28" fill="#6b161e"/>
+        <circle cx="204" cy="30" r="21" fill="#851d27"/>
+        <circle cx="204" cy="30" r="14" fill="#a62935"/>
+        <path d="M194 28 C194 19, 212 19, 212 30 C212 39, 198 40, 197 31" stroke="#f5c2c7" stroke-width="2" fill="none"/>
+        <!-- Bunga merah besar kedua -->
+        <circle cx="178" cy="78" r="23" fill="#6b161e"/>
+        <circle cx="178" cy="78" r="16" fill="#8f222c"/>
+        <circle cx="178" cy="78" r="10" fill="#ad2c38"/>
+        <path d="M170 76 C170 70, 185 70, 185 78" stroke="#f5c2c7" stroke-width="1.8" fill="none"/>
+        <!-- Bunga merah tambahan -->
+        <circle cx="212" cy="84" r="19" fill="#7c1d26"/>
+        <circle cx="212" cy="84" r="12" fill="#9c2732"/>
+        <circle cx="144" cy="136" r="16" fill="#7c1d26"/>
+        <circle cx="144" cy="136" r="9.5" fill="#992833"/>
+        <!-- Bunga putih aksen -->
+        <path d="M148 22 C140 8, 155 3, 158 18 C163 5, 175 11, 162 24 C175 24, 172 38, 158 29 C157 42, 143 40, 148 22 Z" fill="#fcfaf5" stroke="#b9c7be" stroke-width="1.2"/>
+        <circle cx="158" cy="24" r="3" fill="#d4a44c"/>
       </svg>
 
-      <!-- Ornamen Bunga Pojok Kiri Bawah (SVG) -->
-      <svg class="corner-floral-bl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M10 190 C50 155, 80 120, 108 75" stroke="#486e55" stroke-width="2.5" stroke-linecap="round"/>
-        <ellipse cx="52" cy="160" rx="18" ry="8" transform="rotate(-25 52 160)" fill="#588267"/>
-        <ellipse cx="82" cy="130" rx="16" ry="7" transform="rotate(-40 82 130)" fill="#436650"/>
-        <ellipse cx="75" cy="96" rx="15" ry="7" transform="rotate(35 75 96)" fill="#588267"/>
-        <circle cx="34" cy="166" r="22" fill="#7c1d26"/>
-        <circle cx="34" cy="166" r="15" fill="#992833"/>
-        <path d="M27 165 C27 158, 40 158, 40 166 C40 173, 30 174, 29 167" stroke="#f2b8be" stroke-width="1.8" fill="none"/>
-        <circle cx="66" cy="176" r="16" fill="#6b161e"/>
-        <circle cx="66" cy="176" r="10" fill="#8f222c"/>
-        <path d="M92 145 C86 133, 98 129, 100 142 C104 131, 114 136, 104 147 C114 147, 112 158, 100 151 C99 162, 88 160, 92 145 Z" fill="#fcfaf5" stroke="#b9c7be" stroke-width="1"/>
-        <circle cx="100" cy="147" r="2.5" fill="#d4a44c"/>
+      <!-- Ornamen Bunga Merah Besar Pojok Kiri Bawah (SVG) -->
+      <svg class="corner-floral-bl" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 228 C62 184, 100 140, 134 86" stroke="#486e55" stroke-width="3" stroke-linecap="round"/>
+        <path d="M58 228 C92 195, 126 164, 162 142" stroke="#436650" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="62" cy="192" rx="22" ry="10" transform="rotate(-25 62 192)" fill="#588267"/>
+        <ellipse cx="102" cy="154" rx="20" ry="9" transform="rotate(-40 102 154)" fill="#436650"/>
+        <ellipse cx="92" cy="112" rx="18" ry="8" transform="rotate(35 92 112)" fill="#588267"/>
+        <ellipse cx="128" cy="176" rx="18" ry="8" transform="rotate(-18 128 176)" fill="#4f775d"/>
+        <!-- Bunga merah besar utama -->
+        <circle cx="42" cy="198" r="28" fill="#6b161e"/>
+        <circle cx="42" cy="198" r="21" fill="#851d27"/>
+        <circle cx="42" cy="198" r="14" fill="#a62935"/>
+        <path d="M33 196 C33 187, 50 187, 50 198 C50 207, 37 208, 36 199" stroke="#f5c2c7" stroke-width="2" fill="none"/>
+        <!-- Bunga merah besar kedua -->
+        <circle cx="82" cy="210" r="21" fill="#6b161e"/>
+        <circle cx="82" cy="210" r="14" fill="#8f222c"/>
+        <circle cx="82" cy="210" r="8.5" fill="#ad2c38"/>
+        <!-- Bunga merah tambahan -->
+        <circle cx="114" cy="174" r="17" fill="#7c1d26"/>
+        <circle cx="114" cy="174" r="10.5" fill="#9c2732"/>
+        <!-- Bunga putih aksen -->
+        <path d="M112 170 C104 155, 119 150, 122 166 C127 152, 139 158, 126 172 C139 172, 136 186, 122 177 C121 190, 107 188, 112 170 Z" fill="#fcfaf5" stroke="#b9c7be" stroke-width="1.2"/>
+        <circle cx="122" cy="172" r="3" fill="#d4a44c"/>
       </svg>
 
       <!-- Judul & Tanggal -->
@@ -683,17 +895,21 @@
           <div class="save-date-main">28 Desember 2026</div>
         </div>
 
-        <!-- Gerbang Lengkung Klasik -->
-        <svg class="arch-mini" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M25 112 V55 A45 45 0 0 1 115 55 V112" stroke="#495c52" stroke-width="3.5"/>
-          <path d="M33 112 V56 A37 37 0 0 1 107 56 V112" stroke="#7d9186" stroke-width="1.5"/>
-          <line x1="16" y1="112" x2="124" y2="112" stroke="#495c52" stroke-width="3"/>
-          <circle cx="32" cy="104" r="9" fill="#7c1d26"/>
-          <circle cx="46" cy="107" r="7" fill="#992833"/>
-          <circle cx="108" cy="104" r="9" fill="#7c1d26"/>
-          <circle cx="94" cy="107" r="7" fill="#992833"/>
-          <ellipse cx="24" cy="96" rx="9" ry="4.5" transform="rotate(-35 24 96)" fill="#4f775d"/>
-          <ellipse cx="116" cy="96" rx="9" ry="4.5" transform="rotate(35 116 96)" fill="#4f775d"/>
+        <!-- Gerbang Lengkung Klasik dengan Bunga Merah Lebih Banyak -->
+        <svg class="arch-mini" viewBox="0 0 150 126" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M28 118 V58 A47 47 0 0 1 122 58 V118" stroke="#495c52" stroke-width="3.5"/>
+          <path d="M36 118 V59 A39 39 0 0 1 114 59 V118" stroke="#7d9186" stroke-width="1.5"/>
+          <line x1="16" y1="118" x2="134" y2="118" stroke="#495c52" stroke-width="3"/>
+          <circle cx="30" cy="109" r="11" fill="#7c1d26"/>
+          <circle cx="30" cy="109" r="6.5" fill="#a62935"/>
+          <circle cx="48" cy="112" r="9.5" fill="#8f222c"/>
+          <circle cx="64" cy="115" r="7.5" fill="#6b161e"/>
+          <circle cx="120" cy="109" r="11" fill="#7c1d26"/>
+          <circle cx="120" cy="109" r="6.5" fill="#a62935"/>
+          <circle cx="102" cy="112" r="9.5" fill="#8f222c"/>
+          <circle cx="86" cy="115" r="7.5" fill="#6b161e"/>
+          <ellipse cx="22" cy="98" rx="10" ry="5" transform="rotate(-35 22 98)" fill="#4f775d"/>
+          <ellipse cx="128" cy="98" rx="10" ry="5" transform="rotate(35 128 98)" fill="#4f775d"/>
         </svg>
       </div>
 
@@ -728,6 +944,26 @@
     <section class="reveal">
       <h2 class="section-heading">Mempelai</h2>
       <p class="section-lead">Assalamu’alaikum Warahmatullahi Wabarakatuh.<br>Dengan memohon rahmat dan ridho Allah SWT, kami menyelenggarakan pernikahan putra-putri kami:</p>
+
+      <!-- Rangkaian Bunga Merah Besar -->
+      <svg class="floral-divider" viewBox="0 0 260 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 54 C75 34, 185 34, 236 54" stroke="#486e55" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="56" cy="36" rx="16" ry="7" transform="rotate(-22 56 36)" fill="#588267"/>
+        <ellipse cx="92" cy="52" rx="16" ry="7" transform="rotate(20 92 52)" fill="#436650"/>
+        <ellipse cx="168" cy="52" rx="16" ry="7" transform="rotate(-20 168 52)" fill="#436650"/>
+        <ellipse cx="204" cy="36" rx="16" ry="7" transform="rotate(22 204 36)" fill="#588267"/>
+        <circle cx="130" cy="42" r="22" fill="#6b161e"/>
+        <circle cx="130" cy="42" r="15" fill="#8f222c"/>
+        <circle cx="130" cy="42" r="8.5" fill="#ad2c38"/>
+        <circle cx="96" cy="43" r="16" fill="#7c1d26"/>
+        <circle cx="96" cy="43" r="10" fill="#9c2732"/>
+        <circle cx="164" cy="43" r="16" fill="#7c1d26"/>
+        <circle cx="164" cy="43" r="10" fill="#9c2732"/>
+        <circle cx="68" cy="46" r="12" fill="#851d27"/>
+        <circle cx="192" cy="46" r="12" fill="#851d27"/>
+        <circle cx="42" cy="50" r="9" fill="#6b161e"/>
+        <circle cx="218" cy="50" r="9" fill="#6b161e"/>
+      </svg>
 
       <div class="couple-card reveal">
         <div class="floral-badge">C</div>
@@ -795,6 +1031,74 @@
       </div>
     </section>
 
+    <!-- KONFIRMASI KEHADIRAN (RSVP) -->
+    <section id="rsvp" class="reveal" style="padding-top: 12px;">
+      <svg class="floral-divider" viewBox="0 0 260 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 44 C78 62, 182 62, 236 44" stroke="#486e55" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="62" cy="54" rx="16" ry="7" transform="rotate(18 62 54)" fill="#588267"/>
+        <ellipse cx="198" cy="54" rx="16" ry="7" transform="rotate(-18 198 54)" fill="#588267"/>
+        <circle cx="130" cy="46" r="21" fill="#6b161e"/>
+        <circle cx="130" cy="46" r="14.5" fill="#8f222c"/>
+        <circle cx="130" cy="46" r="8" fill="#ad2c38"/>
+        <circle cx="95" cy="48" r="16" fill="#7c1d26"/>
+        <circle cx="95" cy="48" r="10" fill="#9c2732"/>
+        <circle cx="165" cy="48" r="16" fill="#7c1d26"/>
+        <circle cx="165" cy="48" r="10" fill="#9c2732"/>
+        <circle cx="64" cy="46" r="11.5" fill="#851d27"/>
+        <circle cx="196" cy="46" r="11.5" fill="#851d27"/>
+      </svg>
+
+      <h2 class="section-heading">Konfirmasi Kehadiran</h2>
+      <p class="section-lead">Beri tahu kami apakah Anda bisa hadir atau tidak, sekaligus titipkan doa terbaik untuk pengantin.</p>
+
+      <div class="rsvp-card">
+        <form id="rsvpForm">
+          <div class="form-group">
+            <label for="rsvpName">Nama Lengkap *</label>
+            <input type="text" id="rsvpName" name="nama" class="form-control" placeholder="Masukkan nama Anda" required>
+          </div>
+
+          <div class="form-group">
+            <label>Apakah Bisa Datang? *</label>
+            <div class="attendance-options">
+              <label class="attendance-option">
+                <input type="radio" name="kehadiran" value="Bisa Hadir" checked>
+                <span class="attendance-pill"><i class="fas fa-check-circle"></i> Bisa Hadir</span>
+              </label>
+              <label class="attendance-option">
+                <input type="radio" name="kehadiran" value="Tidak Bisa Hadir">
+                <span class="attendance-pill"><i class="fas fa-times-circle"></i> Tidak Bisa Hadir</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rsvpGuests">Jumlah Tamu</label>
+            <select id="rsvpGuests" name="jumlah_tamu" class="form-control">
+              <option value="1 Orang">1 Orang</option>
+              <option value="2 Orang">2 Orang</option>
+              <option value="3 Orang">3 Orang</option>
+              <option value="4 Orang">4 Orang</option>
+              <option value="0 Orang (Kirim Doa)">0 Orang (Kirim Doa)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="rsvpMessage">Ucapan & Doa</label>
+            <textarea id="rsvpMessage" name="ucapan" class="form-control" placeholder="Tulis ucapan atau doa untuk Celya & Bambang..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit-rsvp" id="rsvpSubmitBtn">
+            <i class="fas fa-paper-plane"></i> Kirim Konfirmasi
+          </button>
+
+          <div id="rsvpStatus" class="rsvp-status"></div>
+        </form>
+
+        <div class="wish-list" id="wishList"></div>
+      </div>
+    </section>
+
     <footer>
       <p>Mohon maaf apabila terdapat kesalahan dalam penulisan nama, gelar, dan alamat.</p>
       <div class="sign-names">Celya & Bambang</div>
@@ -804,26 +1108,38 @@
 
   <!-- ================= JAVASCRIPT ================= -->
   <script>
+    // Ganti URL di bawah ini dengan Web App URL dari Google Apps Script milikmu
+    const RSVP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwh9PAAjDmBmyXSxbboDLq6O3AGZlyaPfCIX9Ef0yHuGzWOqDus08cDcPGre2CLULUa/exec";
+
     // 1. Nama Tamu Otomatis dari URL (?to=Nama+Tamu)
     const urlParams = new URLSearchParams(window.location.search);
     const guest = urlParams.get('to');
     if (guest) {
       document.getElementById('guestName').textContent = guest;
+      const rsvpNameInput = document.getElementById('rsvpName');
+      if (rsvpNameInput && !rsvpNameInput.value) {
+        rsvpNameInput.value = guest;
+      }
     }
 
-    // 2. Generator Kelopak Bunga Jatuh (CSS Shape Murni)
+    // 2. Generator Kelopak Bunga Jatuh (Lebih Banyak & Nuansa Merah Dominan)
     const petalLayer = document.getElementById('petalLayer');
-    const petalColors = ['rgba(122, 28, 36, 0.25)', 'rgba(184, 139, 74, 0.3)', 'rgba(61, 90, 75, 0.25)'];
+    const petalColors = [
+      'rgba(128, 24, 34, 0.42)',
+      'rgba(168, 42, 54, 0.36)',
+      'rgba(184, 139, 74, 0.32)',
+      'rgba(61, 90, 75, 0.25)'
+    ];
 
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 22; i++) {
       const petal = document.createElement('div');
       petal.className = 'petal';
-      const size = Math.random() * 8 + 7;
+      const size = Math.random() * 9 + 8;
       petal.style.width = size + 'px';
-      petal.style.height = (size * 1.3) + 'px';
+      petal.style.height = (size * 1.35) + 'px';
       petal.style.left = Math.random() * 100 + '%';
       petal.style.backgroundColor = petalColors[i % petalColors.length];
-      petal.style.animationDuration = (Math.random() * 6 + 7) + 's';
+      petal.style.animationDuration = (Math.random() * 6 + 6.5) + 's';
       petal.style.animationDelay = (Math.random() * 5) + 's';
       petalLayer.appendChild(petal);
     }
@@ -908,6 +1224,87 @@
       document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
       document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
     }, 1000);
+
+    // 6. Konfirmasi Kehadiran (RSVP) -> Kirim ke Google Sheets
+    const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpSubmitBtn = document.getElementById('rsvpSubmitBtn');
+    const rsvpStatus = document.getElementById('rsvpStatus');
+    const wishList = document.getElementById('wishList');
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function appendWishItem({ nama, kehadiran, jumlahTamu, ucapan }) {
+      const item = document.createElement('div');
+      item.className = 'wish-item';
+      const detailBadge = kehadiran === 'Bisa Hadir'
+        ? `${kehadiran} • ${jumlahTamu}`
+        : kehadiran;
+
+      item.innerHTML = `
+        <div class="wish-header">
+          <span class="wish-name">${escapeHtml(nama)}</span>
+          <span class="wish-badge">${escapeHtml(detailBadge)}</span>
+        </div>
+        <p class="wish-message">${escapeHtml(ucapan || 'Semoga menjadi keluarga sakinah, mawaddah, warahmah.')}</p>
+      `;
+      wishList.prepend(item);
+    }
+
+    rsvpForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const nama = document.getElementById('rsvpName').value.trim();
+      const kehadiranInput = document.querySelector('input[name="kehadiran"]:checked');
+      const kehadiran = kehadiranInput ? kehadiranInput.value : 'Bisa Hadir';
+      const jumlahTamu = document.getElementById('rsvpGuests').value;
+      const ucapan = document.getElementById('rsvpMessage').value.trim();
+
+      if (!nama) return;
+
+      rsvpSubmitBtn.disabled = true;
+      rsvpSubmitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+      rsvpStatus.className = 'rsvp-status';
+      rsvpStatus.style.display = 'none';
+
+      const payload = {
+        waktu: new Date().toLocaleString('id-ID'),
+        nama,
+        kehadiran,
+        jumlahTamu,
+        ucapan
+      };
+
+      try {
+        if (RSVP_SCRIPT_URL) {
+          await fetch(RSVP_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        }
+
+        appendWishItem({ nama, kehadiran, jumlahTamu, ucapan });
+        rsvpStatus.className = 'rsvp-status success';
+        rsvpStatus.innerHTML = RSVP_SCRIPT_URL
+          ? 'Terima kasih! Konfirmasi kehadiran dan ucapanmu sudah terkirim.'
+          : 'Ucapan ditampilkan di halaman ini. Isi <strong>RSVP_SCRIPT_URL</strong> di kode agar otomatis masuk ke Google Sheets.';
+        rsvpStatus.style.display = 'block';
+
+        document.getElementById('rsvpMessage').value = '';
+      } catch (err) {
+        rsvpStatus.className = 'rsvp-status error';
+        rsvpStatus.textContent = 'Gagal mengirim konfirmasi. Silakan coba beberapa saat lagi.';
+        rsvpStatus.style.display = 'block';
+      } finally {
+        rsvpSubmitBtn.disabled = false;
+        rsvpSubmitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Kirim Konfirmasi';
+      }
+    });
   </script>
 </body>
 </html>
